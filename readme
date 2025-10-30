@@ -1,0 +1,77 @@
+🪟💻 ขั้นตอนการติดตั้งและใช้งาน (สำหรับ Windows)
+
+⚠️ ทำตามขั้นตอนเรียงลำดับ ห้ามข้ามนะ!
+
+🥇 1. โคลนโปรเจกต์จาก GitHub
+
+เปิด Command Prompt (CMD) หรือ PowerShell
+แล้วพิมพ์คำสั่งนี้ (เปลี่ยน <link-git-ของกลุ่ม> เป็นลิงก์ Git ของกลุ่มคุณ):
+
+git clone <link-git-ของกลุ่ม>
+
+📁 2. เข้าไปในโฟลเดอร์โปรเจกต์
+cd Python_Barcode_Toolbox
+
+
+💡 สำคัญ: คำสั่งทั้งหมดหลังจากนี้ ต้องทำในโฟลเดอร์นี้เท่านั้น
+
+🧱 3. สร้างและเปิดใช้งาน Virtual Environment (venv)
+
+เราจะสร้าง “ห้องจำลอง” สำหรับติดตั้งไลบรารี เพื่อไม่ให้รบกวนระบบหลัก
+
+# สร้าง venv
+python -m venv venv
+
+🔹 สำหรับ PowerShell:
+.\venv\Scripts\Activate.ps1
+
+
+⚠️ ถ้าขึ้น Error เกี่ยวกับ ExecutionPolicy ให้รันคำสั่งนี้ก่อน แล้วค่อยลองใหม่:
+
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+
+🔹 สำหรับ Command Prompt (CMD):
+venv\Scripts\activate.bat
+
+
+เมื่อเปิดใช้งานสำเร็จ จะเห็น (venv) นำหน้าบรรทัดคำสั่ง เช่น:
+
+(venv) C:\Users\<ชื่อคุณ>\Python_Barcode_Toolbox>
+
+📦 4. ติดตั้งไลบรารีที่จำเป็น
+
+หลังจาก (venv) ทำงานแล้ว ให้ติดตั้ง dependencies ทั้งหมด:
+
+pip install -r requirements.txt
+
+
+💡 หากติดปัญหา ให้ตรวจสอบว่าไฟล์ requirements.txt อยู่ในโฟลเดอร์โปรเจกต์
+
+🚀 วิธีรันโปรแกรม
+
+เมื่อทุกอย่างติดตั้งครบแล้ว (และ (venv) ยังเปิดอยู่):
+
+streamlit run app.py
+
+
+จากนั้นเบราว์เซอร์จะเปิดขึ้นอัตโนมัติที่
+🌐 http://localhost:8501
+
+🧠 วิธีใช้งานเบื้องต้น
+
+เปิดหน้าเว็บจากคำสั่งด้านบน
+
+อัปโหลดภาพ Barcode หรือ QR Code
+
+เลือกเทคนิค Image Processing ที่ต้องการทดลอง
+
+กด “Apply” เพื่อดูผลลัพธ์แบบ Real-time
+
+โปรแกรมจะแสดงรหัสที่ตรวจจับได้ด้านล่างภาพ
+
+🧰 ไลบรารีหลักที่ใช้
+ไลบรารี	หน้าที่
+Streamlit	สร้าง Web Interface แบบโต้ตอบ
+OpenCV (cv2)	ประมวลผลภาพ (Image Processing)
+Pyzbar	อ่าน Barcode และ QR Code
+NumPy	คำนวณเชิงตัวเลขและประมวลผลภาพ
